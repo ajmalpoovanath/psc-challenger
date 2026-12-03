@@ -3,8 +3,8 @@
   --mint: #dcfce7;
   --ink: #000;
   --muted: #000;
-  --accent-green: #204936;
-  --accent-green-hover: #173827;
+  --button-black: #000;
+  --button-black-hover: #1c1c1c;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -20,7 +20,7 @@
   --font-weight-medium: 500;
   /* Semibold is the maximum font weight across the site. */
   --font-weight-semibold: 600;
-  font-family: system-ui;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   color: var(--ink);
   background: #fff;
 }
@@ -60,6 +60,7 @@ body {
   border-radius: var(--radius-pill);
   background: #fff;
   box-shadow: 0 1px 3px rgb(20 37 28 / 3%), 0 6px 24px rgb(20 37 28 / 5%);
+  font-size: clamp(0.875rem, 0.94rem + 0.15vw, 1rem);
 }
 
 .site-header :where(a, button, input):focus-visible {
@@ -74,7 +75,7 @@ body {
   align-items: center;
   gap: var(--space-1);
   color: var(--ink);
-  font-size: 1.125rem;
+  font-size: inherit;
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.035em;
   text-decoration: none;
@@ -172,7 +173,7 @@ body {
   margin: 0;
   padding: var(--space-2);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: inherit;
 }
 
 .exam-results-list {
@@ -211,7 +212,7 @@ body {
   min-height: 2.625rem;
   padding-inline: 0.25rem;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: inherit;
   font-weight: var(--font-weight-medium);
   text-decoration: none;
 }
@@ -230,15 +231,15 @@ body {
   justify-content: center;
   min-height: var(--space-12);
   padding-inline: var(--space-4);
-  color: var(--mint);
-  background: var(--accent-green);
-  font-size: 0.9375rem;
+  color: #fff;
+  background: var(--button-black);
+  font-size: inherit;
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
 
 .header-download:hover {
-  background: var(--accent-green-hover);
+  background: var(--button-black-hover);
 }
 
 .hero {
@@ -281,8 +282,8 @@ body {
 h1 {
   margin: clamp(1.375rem, 3vw, 2.5rem) 0 0;
   font-size: clamp(3rem, 6.5vw, 6.125rem);
-  letter-spacing: -0.07em;
-  line-height: 1;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -292,6 +293,11 @@ h1 {
   font-size: clamp(1rem, 1.52vw, 1.375rem);
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+.hero-description[lang="ml"] {
+  font-family: "Noto Sans Malayalam", system-ui;
+  font-size: clamp(1.125rem, 1.52vw, 1.375rem);
 }
 
 .hero-actions {
@@ -315,12 +321,12 @@ h1 {
 }
 
 .hero-link-primary {
-  color: var(--ink);
-  background: #a78bfa;
+  color: #fff;
+  background: var(--button-black);
 }
 
 .hero-link-primary:hover {
-  background: #9678f5;
+  background: var(--button-black-hover);
 }
 
 .store-icons {
@@ -338,11 +344,21 @@ h1 {
 
 .hero-link-secondary {
   color: var(--ink);
-  background: rgba(220, 252, 231, 0.52);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 3%), 0 4px 14px rgb(20 37 28 / 7%);
 }
 
 .hero-link-secondary:hover {
   background: #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 4%), 0 6px 18px rgb(20 37 28 / 9%);
+}
+
+.store-availability {
+  margin: var(--space-3) 0 0;
+  color: #9e9e9e;
+  font-size: clamp(0.8125rem, 0.8rem + 0.12vw, 0.875rem);
+  line-height: 1.55;
+  letter-spacing: 0.01em;
 }
 
 .hero-link:focus-visible,
@@ -522,7 +538,6 @@ h1 {
   }
 
   .site-brand {
-    font-size: 1rem;
     line-height: 1.15;
   }
 
