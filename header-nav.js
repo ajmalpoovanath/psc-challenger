@@ -50,7 +50,14 @@
     }
   });
 
-  resources.addEventListener("pointerleave", (event) => {
+  dropdown.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") {
+      window.clearTimeout(closeTimer);
+      openMenu();
+    }
+  });
+
+  dropdown.addEventListener("pointerleave", (event) => {
     if (event.pointerType === "mouse" && !dropdown.contains(document.activeElement)) {
       closeMenu();
     }
