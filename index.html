@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="exam-search.js" defer></script>
+    <script src="header-nav.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -33,7 +34,19 @@
       </div>
 
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="https://www.challengerapp.in/kerala-psc">Resources</a>
+        <details class="header-resources">
+          <summary>Resources</summary>
+          <div class="resources-dropdown">
+            <ul class="resources-list" role="list">
+              <li><a href="https://www.challengerapp.in/exams">Exams</a></li>
+              <li><a href="https://www.challengerapp.in/questions">Questions</a></li>
+              <li><a href="https://www.challengerapp.in/quiz">Quiz</a></li>
+              <li><a href="https://www.challengerapp.in/notes">Notes</a></li>
+              <li><a href="https://www.challengerapp.in/kerala-psc">Blog</a></li>
+              <li><a href="https://www.challengerapp.in/kerala-psc-current-affairs-pdf-ebook">e-Book</a></li>
+            </ul>
+          </div>
+        </details>
         <a href="https://www.challengerapp.in/about-us">About</a>
       </nav>
 
