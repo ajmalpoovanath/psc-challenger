@@ -3,11 +3,57 @@
   const trigger = resources.querySelector("summary");
   const dropdown = resources.querySelector(".resources-dropdown");
   const menu = resources.querySelector(".resources-list");
+  const exams = menu.querySelector(".resources-exams");
+  const examsToggle = exams.querySelector(".exams-toggle");
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let closeTimer;
+  let closingAnimation;
+  let examsPinned = false;
+  let examsCloseTimer;
+
+  function showExams(expanded) {
+    examsToggle.setAttribute("aria-expanded", String(expanded));
+  }
+
+  exams.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") {
+      window.clearTimeout(examsCloseTimer);
+      showExams(true);
+    }
+  });
+  exams.addEventListener("pointerleave", () => {
+    if (!examsPinned && !exams.contains(document.activeElement)) {
+      examsCloseTimer = window.setTimeout(() => showExams(false), 225);
+    }
+  });
+  exams.addEventListener("focusin", () => showExams(true));
+  exams.addEventListener("focusout", (event) => {
+    if (!examsPinned && !exams.contains(event.relatedTarget)) showExams(false);
+  });
+  examsToggle.addEventListener("click", () => {
+    window.clearTimeout(examsCloseTimer);
+    examsPinned = !examsPinned;
+    showExams(examsPinned);
+  });
+
+  function sizeExamPanel() {
+    if (!resources.open) return;
+    const space = document.documentElement.clientWidth - dropdown.getBoundingClientRect().right;
+    dropdown.style.setProperty("--exam-panel-space", `calc(${space}px - var(--space-4))`);
+  }
+
+  resources.addEventListener("toggle", () => {
+    if (resources.open) {
+      sizeExamPanel();
+    } else {
+      examsPinned = false;
+      showExams(false);
+    }
+  });
+  window.addEventListener("resize", sizeExamPanel);
 
   function openMenu() {
-    window.clearTimeout(closeTimer);
+    closingAnimation?.cancel();
+    closingAnimation = null;
     if (resources.open) return;
     resources.open = true;
     if (!motionPreference.matches) {
@@ -22,21 +68,17 @@
   }
 
   function closeMenu() {
-    window.clearTimeout(closeTimer);
-    if (!resources.open) return;
+    if (!resources.open || closingAnimation) return;
     if (!motionPreference.matches) {
-      const animation = menu.animate(
+      closingAnimation = menu.animate(
         [
           { opacity: 1, transform: "translate(0) scale(1)" },
           { opacity: 0, transform: "translate(0.35rem, -0.35rem) scale(0.82)" },
         ],
         { duration: 180, easing: "ease-in" },
       );
-      closeTimer = window.setTimeout(() => {
-        resources.open = false;
-      }, 180);
-      animation.onfinish = () => {
-        window.clearTimeout(closeTimer);
+      closingAnimation.onfinish = () => {
+        closingAnimation = null;
         resources.open = false;
       };
       return;
@@ -52,13 +94,12 @@
 
   dropdown.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") {
-      window.clearTimeout(closeTimer);
       openMenu();
     }
   });
 
   dropdown.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse" && !dropdown.contains(document.activeElement)) {
+    if (event.pointerType === "mouse" && !examsPinned && !dropdown.contains(document.activeElement)) {
       closeMenu();
     }
   });
