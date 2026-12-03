@@ -53,7 +53,7 @@ body {
   grid-template-areas: "brand search nav download";
   grid-template-columns: 1fr minmax(9rem, 15rem) auto auto;
   align-items: center;
-  gap: var(--space-4);
+  gap: clamp(1.5rem, 2vw, 2rem);
   width: min(72rem, calc(100% - 2 * var(--page-gutter)));
   margin: var(--page-gutter) auto 0;
   padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
@@ -63,7 +63,7 @@ body {
   font-size: clamp(0.875rem, 0.94rem + 0.15vw, 1rem);
 }
 
-.site-header :where(a, button, input):focus-visible {
+.site-header :where(a, button, input, summary):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -155,18 +155,23 @@ body {
   content: "";
 }
 
+.exam-results,
+.resources-list,
+.resources-exam-list {
+  padding: var(--space-2);
+  border-radius: 1rem;
+  background: #fff;
+}
+
 .exam-results {
+  border: 1px solid #dce9df;
+  box-shadow: 0 12px 28px rgba(20, 37, 28, 0.12);
   position: absolute;
   inset-block-start: calc(100% + var(--space-2));
-  inset-inline-end: 0;
+  inset-inline-end: calc(-1 * var(--space-1));
   width: max(100%, 19rem);
   max-height: min(19rem, 55vh);
   overflow-y: auto;
-  padding: var(--space-2);
-  border: 1px solid #dce9df;
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: 0 12px 28px rgba(20, 37, 28, 0.12);
 }
 
 .exam-results-status {
@@ -182,7 +187,8 @@ body {
   list-style: none;
 }
 
-.exam-results a {
+.exam-results a,
+.resources-list :is(a, .exams-toggle) {
   display: block;
   padding: var(--space-3) var(--space-2);
   border-radius: var(--space-2);
@@ -190,7 +196,8 @@ body {
   text-decoration: none;
 }
 
-.exam-results a:hover {
+.exam-results a:hover,
+.resources-list :is(a, .exams-toggle):hover {
   background: #f0f8f2;
 }
 
@@ -206,21 +213,127 @@ body {
   gap: var(--space-2);
 }
 
-.header-nav a {
+.header-nav > a,
+.header-resources > summary {
   display: inline-flex;
   align-items: center;
   min-height: 2.625rem;
-  padding-inline: 0.25rem;
+  padding-inline: var(--space-1);
   color: var(--muted);
   font-size: inherit;
   font-weight: var(--font-weight-medium);
   text-decoration: none;
 }
 
-.header-nav a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.header-resources {
+  position: relative;
+}
+
+.header-resources > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.header-resources > summary::-webkit-details-marker {
+  display: none;
+}
+
+.resources-dropdown {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(100% + var(--space-4));
+  inset-inline-end: 0;
+  width: 13rem;
+}
+
+/* Only the exam list scrolls. The main panel must let the flyout extend outside it. */
+.resources-list,
+.resources-exam-list {
+  box-shadow: 0 2px 8px rgb(20 37 28 / 4%), 0 10px 28px rgb(20 37 28 / 7%);
+}
+
+.resources-list {
+  --panel-inset: var(--space-2);
+  margin: 0;
+  list-style: none;
+  transform-origin: top right;
+  opacity: 0;
+  transform: translate(0.35rem, -0.35rem) scale(0.82);
+  transition: opacity 180ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-resources[open] .resources-list {
+  opacity: 1;
+  transform: translate(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resources-list {
+    transition: none;
+  }
+}
+
+.exams-toggle {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.resources-exams {
+  position: relative;
+}
+
+.resources-exams:has(> [aria-expanded="true"])::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 100%;
+  width: calc(var(--panel-inset) + var(--space-2));
+}
+
+.resources-exam-list {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-2));
+  inset-inline-start: calc(100% + var(--panel-inset) + var(--space-2));
+  width: min(14rem, var(--exam-panel-space, 14rem));
+  height: calc(6 * 3.25rem + 2 * var(--space-2));
+  max-height: 65vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  list-style: none;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.82);
+  transform-origin: top left;
+}
+
+.resources-exams:has(> [aria-expanded="true"]) > .resources-exam-list {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resources-exam-list {
+    transition: transform 180ms ease-in, opacity 180ms ease-in, visibility 0s 180ms;
+  }
+
+  .resources-exams:has(> [aria-expanded="true"]) > .resources-exam-list {
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease-out;
+  }
+}
+
+.resources-exam-list a {
+  display: flex;
+  align-items: center;
+  height: 3.25rem;
+  padding-block: 0;
+  line-height: 1.07;
 }
 
 .header-download {
@@ -556,6 +669,20 @@ h1 {
   .exam-results {
     inset-inline: 0.5rem;
     width: auto;
+  }
+
+  .resources-dropdown {
+    inset-inline: 0 auto;
+    width: max-content;
+  }
+
+  .resources-list {
+    --panel-inset: var(--space-1);
+  }
+
+  .resources-list,
+  .resources-list :is(a, .exams-toggle) {
+    padding-inline: var(--space-1);
   }
 
   .app-preview {
